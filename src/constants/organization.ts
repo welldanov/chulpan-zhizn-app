@@ -1,0 +1,15 @@
+export const ORGANIZATIONS: Record<string, number> = {
+  'almetyevsk': 94969628759,
+  'aznakayevo': 1843350790,
+  'bavly': 1894294852,
+  'bugulma': 6452909748,
+  'jalil': 45247068410,
+  'elabuga': 1029850723,
+  'zainsk': 1087754762,
+  'kazan': 77746073347,
+  'leninogorsk': 228898002167,
+  'naberezhnyeChelny': 1076522071,
+  'nizhnekamsk': 1097959627,
+  'nurlat': 1940983522,
+  'chistopol': 1090061387,
+};

@@ -19,8 +19,8 @@ import { NaberezhnyeChelnyScreen } from '@/screens/contacts/organizations/Nabere
 import { NizhnekamskScreen } from '@/screens/contacts/organizations/NizhnekamskScreen.tsx';
 import { NurlatScreen } from '@/screens/contacts/organizations/NurlatScreen.tsx';
 import { ChistopolScreen } from '@/screens/contacts/organizations/ChistopolScreen.tsx';
-import { WriteUsScreen } from '@/screens/contacts/WriteUsScreen.tsx';
-import { CallUsScreen } from '@/screens/contacts/CallUsScreen.tsx';
+import { WriteUsScreen } from '@/screens/contacts/write-us-screen/WriteUsScreen.tsx';
+import { CallUsScreen } from '@/screens/contacts/call-us-screen/CallUsScreen.tsx';
 import { NewsStack } from '@/navigation/stack/NewsStack.tsx';
 
 import { ContactsStackParamList } from '@/navigation/types.tsx';

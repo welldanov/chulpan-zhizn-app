@@ -1,13 +1,7 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
 
-import {
-  regComment,
-  regEmail,
-  regName,
-  regPhone,
-  regText,
-} from '@/constants/regConst.ts';
+import { regName, regPhone, regText } from '@/constants/regConst.ts';
 import { SPACINGS } from '@/constants';
 import { COLORS } from '@/constants/colors.ts';
 
@@ -20,8 +14,9 @@ import { StyledButton } from '@/components/button/StyledButton.tsx';
 
 import { useInput } from '@/hooks/useInput/useInput.ts';
 import { IMainBaseInput } from '@/types/InputType.ts';
+import { MailService } from '@/enteties/mail/mail.service.ts';
 
-export const WriteUsScreen = () => {
+export const CallUsScreen = () => {
   const [isError, setIsError] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -44,30 +39,11 @@ export const WriteUsScreen = () => {
     },
     {
       input: {
-        placeholder: 'Электронная почта',
-        keyboardType: 'email-address',
-      },
-      additional: {},
-      validators: useInput('', { isEmpty: true, regExp: regEmail }),
-    },
-    {
-      input: {
-        placeholder: 'Тема вопроса',
+        placeholder: 'Удобное время для связи',
         keyboardType: 'default',
       },
       additional: {},
       validators: useInput('', { isEmpty: true, regExp: regText }),
-    },
-    {
-      input: {
-        placeholder: 'Комментарий',
-        keyboardType: 'default',
-      },
-      additional: {
-        multiline: true,
-        numberOfLines: 4,
-      },
-      validators: useInput('', { isEmpty: true, regExp: regComment }),
     },
   ];
 
@@ -82,24 +58,18 @@ export const WriteUsScreen = () => {
     const mailData = {
       userName: inputs[0].validators.value,
       phone: inputs[1].validators.value,
-      email: inputs[2].validators.value,
-      theme: inputs[3].validators.value,
-      comment: inputs[4].validators.value,
+      time: inputs[2].validators.value,
     };
 
     if (
       inputs[0].validators.value !== '' &&
       inputs[1].validators.value !== '' &&
       inputs[2].validators.value !== '' &&
-      inputs[3].validators.value !== '' &&
-      inputs[4].validators.value !== '' &&
       inputs[0].validators.isValid &&
       inputs[1].validators.isValid &&
-      inputs[2].validators.isValid &&
-      inputs[3].validators.isValid &&
-      inputs[4].validators.isValid
+      inputs[2].validators.isValid
     ) {
-      // MailService.postWriteMailer(mailData).then();
+      // MailService.postCallMailer(mailData).then();
       setIsError(false);
       setIsSuccess(true);
 
@@ -111,7 +81,7 @@ export const WriteUsScreen = () => {
   };
 
   return (
-    <ScreenLayout title={'Напишите нам'}>
+    <ScreenLayout title={'Перезвонить вам?'}>
       <CustomScrollView>
         <PlainContainer spacing={'ml'}>
           <StyledText
@@ -120,7 +90,7 @@ export const WriteUsScreen = () => {
             color={COLORS.blue}
             style={{ textAlign: 'center', marginBottom: SPACINGS.m }}
           >
-            Напишите нам
+            Обратный звонок
           </StyledText>
           <View style={{ gap: SPACINGS.s, marginBottom: SPACINGS.m }}>
             {inputs.map((el, index) => (

@@ -157,6 +157,6 @@ export const FILES: Record<string, string> = {
   REACT_APP_MIXED_INSURANCE_13_05_2016: 'https://чулпан-жизнь.рф/api/downloadFile/Smeshannoe_13_05_2016.doc',
   REACT_APP_MIXED_INSURANCE_25_12_2017: 'https://чулпан-жизнь.рф/api/downloadFile/Smeshannoe_25_12_2017.doc',
   REACT_APP_MIXED_INSURANCE_26_04_2019: 'https://чулпан-жизнь.рф/api/downloadFile/Smeshannoe_26_04_2019.doc',
-  REACT_APP_REESTR_AGENTOV: 'https://чулпан-жизнь.рф/api/downloadFile/Reestr_agentov_04_12_2025.xls',
+  REACT_APP_REESTR_AGENTOV: 'https://xn----7sbteeopel2b5b5d.xn--p1ai/api/files/getOneByTag/reestr_agentov',
   REACT_APP_STRATEGY: 'https://чулпан-жизнь.рф/api/files/getOneByTag/:strategy'
 };

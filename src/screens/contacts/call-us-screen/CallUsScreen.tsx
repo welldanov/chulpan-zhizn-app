@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
 
 import { regName, regPhone, regText } from '@/constants/regConst.ts';
@@ -18,7 +18,9 @@ import { MailService } from '@/enteties/mail/mail.service.ts';
 
 export const CallUsScreen = () => {
   const [isError, setIsError] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [response, setResponse] = useState<
+    'pending' | 'fulfilled' | 'rejected' | null
+  >(null);
 
   const inputs: IMainBaseInput[] = [
     {
@@ -54,7 +56,13 @@ export const CallUsScreen = () => {
     else return allInputs.some(v => !v.isValid);
   };
 
-  const sendWriteUsMail = () => {
+  const resetResponseState = useCallback(() => {
+    if (response) {
+      setResponse(null);
+    }
+  }, [response, setResponse]);
+
+  const sendCallUsMail = async () => {
     const mailData = {
       userName: inputs[0].validators.value,
       phone: inputs[1].validators.value,
@@ -69,14 +77,19 @@ export const CallUsScreen = () => {
       inputs[1].validators.isValid &&
       inputs[2].validators.isValid
     ) {
-      // MailService.postCallMailer(mailData).then();
-      setIsError(false);
-      setIsSuccess(true);
+      setResponse('pending');
+      const res = await MailService.postCallMailer(mailData).then();
 
-      inputs.forEach(i => i.validators.reset());
+      if (res.status === 200) {
+        setResponse('fulfilled');
+
+        setIsError(false);
+        inputs.forEach(i => i.validators.reset());
+      } else {
+        setResponse('rejected');
+      }
     } else {
       setIsError(true);
-      setIsSuccess(false);
     }
   };
 
@@ -101,15 +114,19 @@ export const CallUsScreen = () => {
                 keyboardType={el.input.keyboardType}
                 value={el.validators.value}
                 onChangeText={v => {
-                  if (isSuccess) setIsSuccess(false);
+                  resetResponseState();
                   el.validators.onChangeText(v);
                 }}
                 onBlur={el.validators.onBlur}
-                isValid={el.validators.isValid}
-                isDirty={el.validators.isDirty}
+                isValid={
+                  !isError || el.validators.isValid
+                    ? el.validators.isValid
+                    : false
+                }
+                isDirty={isError ? true : el.validators.isDirty}
               />
             ))}
-            {showIfNotValid() && !isSuccess && (
+            {showIfNotValid() && (
               <StyledText
                 size={'extra-small'}
                 weight={'medium'}
@@ -119,7 +136,17 @@ export const CallUsScreen = () => {
                 Проверьте корректность введенных данных
               </StyledText>
             )}
-            {isSuccess && (
+            {response === 'pending' && (
+              <StyledText
+                size={'extra-small'}
+                weight={'medium'}
+                color={COLORS.stateSuccess}
+                style={{ textAlign: 'center' }}
+              >
+                Отправка данных...
+              </StyledText>
+            )}
+            {response === 'fulfilled' && (
               <StyledText
                 size={'extra-small'}
                 weight={'medium'}
@@ -129,12 +156,22 @@ export const CallUsScreen = () => {
                 Данные успешно отправлены
               </StyledText>
             )}
+            {response === 'rejected' && (
+              <StyledText
+                size={'extra-small'}
+                weight={'medium'}
+                color={COLORS.stateRed}
+                style={{ textAlign: 'center' }}
+              >
+                Ошибка сервера
+              </StyledText>
+            )}
           </View>
           <View style={{ alignItems: 'center' }}>
             <StyledButton
               width={'m'}
               text={'Отправить'}
-              onPress={sendWriteUsMail}
+              onPress={sendCallUsMail}
             />
           </View>
         </PlainContainer>

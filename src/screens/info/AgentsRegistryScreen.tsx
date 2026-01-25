@@ -18,7 +18,7 @@ const files: { title: string; onPress: () => {} }[] = [
     onPress: () =>
       downloadFile({
         url: FILES.REACT_APP_REESTR_AGENTOV,
-        filename: 'Reestr_agentov_04_12_2025',
+        filename: 'Reestr_agentov_16_01_2026',
         extension: 'xls',
       }),
   },

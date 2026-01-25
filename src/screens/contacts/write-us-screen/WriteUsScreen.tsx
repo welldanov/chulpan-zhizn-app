@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
 
 import {
@@ -24,7 +24,9 @@ import { MailService } from '@/enteties/mail/mail.service.ts';
 
 export const WriteUsScreen = () => {
   const [isError, setIsError] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [response, setResponse] = useState<
+    'pending' | 'fulfilled' | 'rejected' | null
+  >(null);
 
   const inputs: IMainBaseInput[] = [
     {
@@ -79,7 +81,13 @@ export const WriteUsScreen = () => {
     else return allInputs.some(v => !v.isValid);
   };
 
-  const sendWriteUsMail = () => {
+  const resetResponseState = useCallback(() => {
+    if (response) {
+      setResponse(null);
+    }
+  }, [response, setResponse]);
+
+  const sendWriteUsMail = async () => {
     const mailData = {
       userName: inputs[0].validators.value,
       phone: inputs[1].validators.value,
@@ -100,14 +108,19 @@ export const WriteUsScreen = () => {
       inputs[3].validators.isValid &&
       inputs[4].validators.isValid
     ) {
-      // MailService.postWriteMailer(mailData).then();
-      setIsError(false);
-      setIsSuccess(true);
+      setResponse('pending');
+      const res = await MailService.postWriteMailer(mailData).then();
 
-      inputs.forEach(i => i.validators.reset());
+      if (res.status === 200) {
+        setResponse('fulfilled');
+
+        setIsError(false);
+        inputs.forEach(i => i.validators.reset());
+      } else {
+        setResponse('rejected');
+      }
     } else {
       setIsError(true);
-      setIsSuccess(false);
     }
   };
 
@@ -132,15 +145,19 @@ export const WriteUsScreen = () => {
                 keyboardType={el.input.keyboardType}
                 value={el.validators.value}
                 onChangeText={v => {
-                  if (isSuccess) setIsSuccess(false);
+                  resetResponseState();
                   el.validators.onChangeText(v);
                 }}
                 onBlur={el.validators.onBlur}
-                isValid={el.validators.isValid}
-                isDirty={el.validators.isDirty}
+                isValid={
+                  !isError || el.validators.isValid
+                    ? el.validators.isValid
+                    : false
+                }
+                isDirty={isError ? true : el.validators.isDirty}
               />
             ))}
-            {showIfNotValid() && !isSuccess && (
+            {showIfNotValid() && (
               <StyledText
                 size={'extra-small'}
                 weight={'medium'}
@@ -150,7 +167,17 @@ export const WriteUsScreen = () => {
                 Проверьте корректность введенных данных
               </StyledText>
             )}
-            {isSuccess && (
+            {response === 'pending' && (
+              <StyledText
+                size={'extra-small'}
+                weight={'medium'}
+                color={COLORS.stateSuccess}
+                style={{ textAlign: 'center' }}
+              >
+                Отправка данных...
+              </StyledText>
+            )}
+            {response === 'fulfilled' && (
               <StyledText
                 size={'extra-small'}
                 weight={'medium'}
@@ -158,6 +185,16 @@ export const WriteUsScreen = () => {
                 style={{ textAlign: 'center' }}
               >
                 Данные успешно отправлены
+              </StyledText>
+            )}
+            {response === 'rejected' && (
+              <StyledText
+                size={'extra-small'}
+                weight={'medium'}
+                color={COLORS.stateRed}
+                style={{ textAlign: 'center' }}
+              >
+                Ошибка сервера
               </StyledText>
             )}
           </View>

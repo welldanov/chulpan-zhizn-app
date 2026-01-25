@@ -13,7 +13,6 @@ NetInfo.configure({
 export const useNetwork = () => {
   const [isOnline, setIsOnline] = useState<boolean | null>(null);
 
-  console.log(isOnline);
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state: NetInfoState) => {
       if (state.isInternetReachable === null) {

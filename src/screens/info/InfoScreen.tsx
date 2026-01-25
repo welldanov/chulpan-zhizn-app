@@ -3,13 +3,11 @@ import { View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 import { SPACINGS } from '@/constants';
-import { COLORS } from '@/constants/colors.ts';
 import { FILES } from '@/constants/files.ts';
 
 import { ScreenLayout } from '@/components/layout/ScreenLayout.tsx';
 import { CustomScrollView } from '@/components/layout/scroll/CustomScrollView.tsx';
 import { StyledText } from '@/components/text/StyledText.tsx';
-import { ScalePressContainer } from '@/components/container/ScalePressContainer.tsx';
 import { PlainContainer } from '@/components/container/PlainContainer.tsx';
 import { ProductCard } from '@/components/card/ProductCard.tsx';
 
@@ -24,6 +22,7 @@ import { StyledButton } from '@/components/button/StyledButton.tsx';
 
 // Interfaces
 interface BaseCardsArrayProps {
+  isNetworkRequired: boolean;
   to: InfoRoutesName;
   title: string;
 }
@@ -38,36 +37,42 @@ type CardsArrayProps = BaseCardsArrayProps & IconProps;
 
 const cards = [
   {
+    isNetworkRequired: false,
     to: 'FinancialStatementsScreen',
     title: 'Годовая бухгалтерская отчетность',
     iconFamily: 'materialDesignIcons',
     iconName: 'account-file',
   },
   {
+    isNetworkRequired: false,
     to: 'MsfoScreen',
     title: 'Отчетность по МСФО',
     iconFamily: 'materialDesignIcons',
     iconName: 'file-document-check',
   },
   {
+    isNetworkRequired: false,
     to: 'BasicStandardsScreen',
     title: 'Базовые стандарты ВСС',
     iconFamily: 'materialDesignIcons',
     iconName: 'file',
   },
   {
+    isNetworkRequired: true,
     to: 'AgentsRegistryScreen',
     title: 'Реестр страховых агентов',
     iconFamily: 'materialDesignIcons',
     iconName: 'account-multiple',
   },
   {
+    isNetworkRequired: false,
     to: 'InactiveRulesReservePositionsScreen',
     title: 'Недействующие правила страхования и положения о резервах',
     iconFamily: 'materialDesignIcons',
     iconName: 'file-document-remove',
   },
   {
+    isNetworkRequired: false,
     to: 'WorkingConditionsScreen',
     title: 'Результаты проведения специальной оценки условий труда',
     iconFamily: 'materialDesignIcons',
@@ -155,6 +160,7 @@ export const InfoScreen = () => {
                   iconName: card.iconName,
                 }}
                 title={card.title}
+                isNetworkRequired={card.isNetworkRequired}
                 onPress={() => navigation.navigate(card.to)}
               />
             ))}
@@ -162,6 +168,7 @@ export const InfoScreen = () => {
               <ProductCard
                 key={index}
                 title={file.title}
+                isNetworkRequired={true}
                 icon={{
                   iconFamily: 'materialDesignIcons',
                   iconName: 'arrow-down-circle',

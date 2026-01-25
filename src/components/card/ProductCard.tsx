@@ -14,6 +14,7 @@ interface BaseProductCardProps {
   title: string;
   iconColor?: string;
   textColor?: string;
+  isNetworkRequired?: boolean;
   onPress?: () => void;
 }
 
@@ -26,12 +27,13 @@ export const ProductCard = ({
   icon,
   iconColor = COLORS.blue,
   textColor = COLORS.black,
+  isNetworkRequired = false,
   onPress,
 }: ProductCardProps) => {
   return (
     <ScalePressContainer
       spacing="m"
-      isNetworkRequired={false}
+      isNetworkRequired={isNetworkRequired}
       style={styles.card}
       onPress={onPress}
     >
